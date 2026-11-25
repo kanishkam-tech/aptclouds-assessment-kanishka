@@ -35,3 +35,17 @@
 =======
 
 >>>>>>> 7a5573dec293c688cd64292d713200d2af7806ae
+
+## Wed 25 Nov, evening: pricing
+
+Started on pricing and got most of the setup in place, but it isn't working end to end yet.
+
+Completed:
+- Found that the org already has a "Term Based - Monthly" selling model, so I reused it instead of creating a new one, and attached it to the bundle and all five components.
+- Added Standard Price Book entries for each product eg. Compute is 1,500 per vCPU. The bundle, Support and Managed Security start at 0.
+- Created attribute-based adjustments on Compute for each vCPU options.
+
+Next:
+- Reprice on a brand new quote, in case I was looking at an old one.
+- See whether the default pricing procedure has a step that applies attribute-based adjustments.
+.
