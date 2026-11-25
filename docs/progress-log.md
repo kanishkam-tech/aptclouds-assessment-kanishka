@@ -4,4 +4,5 @@
 - Created private repo aptclouds-assessment-kanishka (SFDX), pushed basic structure to main
 - Added Nikhil Sir and Naval Sir as collaborator.
 - Mentor advised: start build first, finalise reviewer access later
-- Next : connect RCA org, build catalog (KM_ prefix), Cloud Services category, bundle
+- Connected to RCA org 
+- Next : build catalog (KM_ prefix), Cloud Services category, bundle
