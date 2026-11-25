@@ -22,3 +22,10 @@
 - Connected to RCA org 
 - Next : build catalog (KM_ prefix), Cloud Services category, bundle
 >>>>>>> e83290d770963b283b0cb8485dc9912494df0fb7
+
+## 2026-11-25 (evening)
+- Built configurator rules as Product Configuration Rules (Bundle scope, Configurator usage)
+- Found the condition builder only supports equals, not equals, in, not in
+- Rule 1,4,5 skipped for now: needs CML, which I haven't learned yet
+- Documented each rule with test scenarios and screenshots
+- Next: pricing (attribute prices, storage tiers, term discount)
