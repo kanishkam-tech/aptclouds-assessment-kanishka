@@ -1,0 +1,19 @@
+<template>
+    <div class="slds-m-bottom_small">
+        <div class="slds-text-title_caps slds-m-bottom_xx-small">Line margins</div>
+
+        <template lwc:if={hasRows}>
+            <lightning-datatable
+                key-field="id"
+                data={rows}
+                columns={columns}
+                max-row-selection="1"
+                selected-rows={selectedRows}
+                onrowselection={handleRowSelection}>
+            </lightning-datatable>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-color_weak">This quote has no line items.</p>
+        </template>
+    </div>
+</template>

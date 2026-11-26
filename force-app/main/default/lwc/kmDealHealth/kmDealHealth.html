@@ -1,0 +1,75 @@
+<template>
+    <lightning-card title="Deal Health" icon-name="standard:custom_notification">
+        <lightning-button
+            slot="actions"
+            label="Refresh"
+            icon-name="utility:refresh"
+            onclick={handleRefresh}
+            disabled={isLoading}>
+        </lightning-button>
+
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium km-body">
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading deal health"></lightning-spinner>
+            </template>
+
+            <template lwc:elseif={hasError}>
+                <div class="slds-text-color_error" role="alert">
+                    <p class="slds-text-title_caps">Could not load Deal Health</p>
+                    <p>{errorMessage}</p>
+                    <lightning-button
+                        class="slds-m-top_small"
+                        label="Try again"
+                        onclick={handleRefresh}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template lwc:elseif={isEmpty}>
+                <div class="slds-text-align_center slds-p-vertical_large">
+                    <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
+                    <p class="slds-m-top_x-small slds-text-color_weak">
+                        This quote has no line items yet. Add products to see its margin.
+                    </p>
+                </div>
+            </template>
+
+            <template lwc:elseif={health}>
+                <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Discount</p>
+                        <p class="slds-text-heading_small">{discountLabel}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Total price</p>
+                        <p class="slds-text-heading_small">
+                            <lightning-formatted-number value={health.totalPrice} format-style="currency"></lightning-formatted-number>
+                        </p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Total cost</p>
+                        <p class="slds-text-heading_small">
+                            <lightning-formatted-number value={health.totalCost} format-style="currency"></lightning-formatted-number>
+                        </p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4">
+                        <p class="slds-text-title_caps slds-text-color_weak">Approval</p>
+                        <span class={approvalClass}>{approvalLabel}</span>
+                    </div>
+                </div>
+
+                <c-km-margin-bar
+                    margin-pct={health.marginPct}
+                    floor-pct={health.floorPct}>
+                </c-km-margin-bar>
+
+                <c-km-line-table
+                    quote-id={recordId}
+                    lines={health.lines}>
+                </c-km-line-table>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

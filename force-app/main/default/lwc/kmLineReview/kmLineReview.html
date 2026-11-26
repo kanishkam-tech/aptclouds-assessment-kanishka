@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Line review" icon-name="standard:quotes">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <template lwc:if={isIdle}>
+                <p class="slds-text-color_weak">Select a line in the Deal Health table to review it here.</p>
+            </template>
+
+            <template lwc:elseif={isLoading}>
+                <lightning-spinner alternative-text="Loading line" size="small"></lightning-spinner>
+                <div class="km-loading-space"></div>
+            </template>
+
+            <template lwc:elseif={hasError}>
+                <div class="slds-text-color_error" role="alert">{errorMessage}</div>
+            </template>
+
+            <template lwc:elseif={line}>
+                <p class="slds-text-heading_small slds-m-bottom_small">{line.productName}</p>
+                <dl class="slds-list_horizontal slds-wrap">
+                    <dt class="slds-item_label slds-text-color_weak">Quantity</dt>
+                    <dd class="slds-item_detail">{line.quantity}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">Unit price</dt>
+                    <dd class="slds-item_detail">
+                        <lightning-formatted-number value={line.unitPrice} format-style="currency"></lightning-formatted-number>
+                    </dd>
+                    <dt class="slds-item_label slds-text-color_weak">Line cost</dt>
+                    <dd class="slds-item_detail">
+                        <lightning-formatted-number value={line.cost} format-style="currency"></lightning-formatted-number>
+                    </dd>
+                    <dt class="slds-item_label slds-text-color_weak">Margin</dt>
+                    <dd class="slds-item_detail"><strong>{marginLabel}%</strong></dd>
+                    <dt class="slds-item_label slds-text-color_weak">Floor</dt>
+                    <dd class="slds-item_detail">{floorLabel}%</dd>
+                </dl>
+                <p class={verdictClass}>{verdictText}</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

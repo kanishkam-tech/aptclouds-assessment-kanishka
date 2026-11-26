@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningMessageChannel xmlns="http://soap.sforce.com/2006/04/metadata">
+    <masterLabel>KM Line Review</masterLabel>
+    <isExposed>true</isExposed>
+    <description>Sent when a quote line is selected so the line review component stays in sync.</description>
+    <lightningMessageFields>
+        <fieldName>quoteId</fieldName>
+        <description>Quote that the selected line belongs to</description>
+    </lightningMessageFields>
+    <lightningMessageFields>
+        <fieldName>lineId</fieldName>
+        <description>QuoteLineItem Id of the selected line</description>
+    </lightningMessageFields>
+</LightningMessageChannel>

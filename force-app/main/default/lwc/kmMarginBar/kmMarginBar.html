@@ -1,0 +1,29 @@
+<template>
+    <div class="slds-m-bottom_small">
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+            <span class="slds-text-title_caps">Margin vs floor</span>
+            <span class={statusClass}>{statusText}</span>
+        </div>
+
+        <template lwc:if={hasMargin}>
+            <svg class="km-bar"
+                 height="20"
+                 width="100%"
+                 role="img"
+                 aria-label={ariaLabel}>
+                <rect x="0" y="4" width="100%" height="12" rx="6" class="km-track"></rect>
+                <rect x="0" y="4" width={fillWidth} height="12" rx="6" class={fillClass}></rect>
+                <line x1={floorX} x2={floorX} y1="0" y2="20" class="km-floor">
+                    <title>{floorTitle}</title>
+                </line>
+            </svg>
+            <div class="slds-grid slds-grid_align-spread slds-m-top_xx-small slds-text-body_small">
+                <span>Margin: <strong>{marginLabel}%</strong></span>
+                <span>Floor: <strong>{floorLabel}%</strong></span>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-color_weak">Margin has not been calculated yet.</p>
+        </template>
+    </div>
+</template>

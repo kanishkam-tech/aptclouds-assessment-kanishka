@@ -1,0 +1,20 @@
+.km-bar {
+    display: block;
+}
+
+.km-track {
+    fill: #e5e5e5;
+}
+
+.km-fill_ok {
+    fill: #2e844a;
+}
+
+.km-fill_bad {
+    fill: #ba0517;
+}
+
+.km-floor {
+    stroke: #181818;
+    stroke-width: 3;
+}
