@@ -71,3 +71,11 @@ Next:
 - Added error-handling logic to capture API failures and other exceptions in the custom `Error_Log__c` object.
 - Successfully executed the Queueable job and verified the USD conversion in the Quote record.
 
+**Done**
+- Margin engine deployed: QuoteLineItem trigger, handler and QuoteMarginService. Product_Cost__mdt holds costs and Margin_Setting__mdt holds the 25% floor.
+- Deal Health LWC on the Quote record page:
+  - `kmDealHealth` container (one Apex call, loading / empty / error states, Refresh)
+  - `kmMarginBar` shows margin against the floor
+  - `kmLineTable` shows per-line cost, price and margin, and publishes the selected line
+  - `kmLineReview` subscribes through Lightning Message Service (`KM_LineReview` channel) and shows the selected line
+  - `KM_DealHealthController` Apex controller
