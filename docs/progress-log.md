@@ -49,3 +49,9 @@ Next:
 - Reprice on a brand new quote, in case I was looking at an old one.
 - See whether the default pricing procedure has a step that applies attribute-based adjustments.
 .
+
+## Thu 26 Nov: margin trigger working
+- Deployed QuoteLineItemTrigger, QuoteMarginService, QuoteTrigger and handlers
+- First deploys held empty template classes, so nothing ran; replaced them with the real code and redeployed
+- Manual check passed: 35% margin quote accepted, 20% margin quote flagged (Pending) and blocked from Accepted
+- Next: finish the approval process, then tests, then the currency callout
